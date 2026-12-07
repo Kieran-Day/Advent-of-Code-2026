@@ -4,7 +4,7 @@ namespace AdventOfCode
     {
         static void Main(String[] args)
         {
-            string inputPath = "../inputs/day1.txt";
+            string inputPath = "../../inputs/day1.txt";
 
             // List of Ids and their associated counts
             Dictionary<int, int> gizmoIds = [];
@@ -30,14 +30,14 @@ namespace AdventOfCode
             }
 
             // Descending order of No of occurences.
-            // The problem asks to multiply the **3** most common Ids, so take the top 3.
-            var kvpGroups = gizmoIds.OrderByDescending(x => x.Value).Take(3);
+            // The problem asks to multiply the **3** least common Ids, so take the top 3.
+            var kvpGroups = gizmoIds.OrderBy(x => x.Value).Take(3);
             
             // Print each ID, and multiply them together for the total
             int total = 1;
             foreach (KeyValuePair<int, int> kvp in kvpGroups)
             {
-                Console.WriteLine($"Common ID: {kvp.Key}");
+                Console.WriteLine($"Least Common ID: {kvp.Key}");
                 total *= kvp.Key;
             }
             Console.WriteLine($"Answer: {total}");
